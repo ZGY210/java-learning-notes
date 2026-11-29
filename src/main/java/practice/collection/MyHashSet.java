@@ -45,7 +45,7 @@ public class MyHashSet<E> {
     // 所以一行就能写完。想清楚为什么不能直接 return true。
     // ==================================================================
     public boolean add(E e) {
-        throw new UnsupportedOperationException("TODO 1");
+        return map.put(e, PRESENT) == null;
     }
 
     // ==================================================================
@@ -55,7 +55,7 @@ public class MyHashSet<E> {
     // 同样的思路：map.remove() 返回被删掉的 value，没有就是 null。
     // ==================================================================
     public boolean remove(Object o) {
-        throw new UnsupportedOperationException("TODO 2");
+        return map.remove(o) == PRESENT;
     }
 
     // ==================================================================
@@ -63,7 +63,7 @@ public class MyHashSet<E> {
     // 是否包含。
     // ==================================================================
     public boolean contains(Object o) {
-        throw new UnsupportedOperationException("TODO 3");
+        return map.containsKey(o);
     }
 
     // ==================================================================
@@ -74,7 +74,7 @@ public class MyHashSet<E> {
     // 如果 value 有多个不同的值，还能直接返回 map.size() 吗？
     // ==================================================================
     public int size() {
-        throw new UnsupportedOperationException("TODO 4");
+        return map.size();
     }
 
     // ==================================================================
@@ -88,7 +88,7 @@ public class MyHashSet<E> {
     // 去翻一下 JDK 源码 HashSet 类的第一个字段 —— 你会发现一模一样。
     // ==================================================================
     public Set<E> keysView() {
-        throw new UnsupportedOperationException("TODO 5");
+        return map.keySet();
     }
 
     // ==================================================================
