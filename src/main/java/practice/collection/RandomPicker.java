@@ -1,15 +1,6 @@
 package practice.collection;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
-import java.util.Set;
-import java.util.TreeMap;
+import java.util.*;
 
 /**
  * 集合综合练习 · 随机点名器（2026-11-29 · 黑马 219 集配套）
@@ -38,7 +29,8 @@ public class RandomPicker {
     //   提示：Random 有 nextInt(int bound)。
     // ==================================================================
     public static String pickOne(List<String> names) {
-        throw new UnsupportedOperationException("TODO 1");
+        int index = RANDOM.nextInt(names.size());
+        return names.get(index);
     }
 
     // ==================================================================
@@ -54,7 +46,15 @@ public class RandomPicker {
     // 想一想：做法 A 的复杂度是多少？做法 B 呢？
     // ==================================================================
     public static List<String> pickDistinct(List<String> names, int n) {
-        throw new UnsupportedOperationException("TODO 2");
+        if (n > names.size()) {
+            throw new IllegalArgumentException("n 不能大于名单人数");
+        }
+        if (n <= 0) {
+            return new ArrayList<>();
+        }
+        List<String> copy = new ArrayList<>(names);
+        Collections.shuffle(copy);
+        return new ArrayList<>(copy.subList(0, n));
     }
 
     // ==================================================================
@@ -75,7 +75,14 @@ public class RandomPicker {
     // 这题答出来，你昨天导图里「需要按 key 排序 / 范围查询 → TreeMap」就落地了。
     // ==================================================================
     public static String weightedPick(Map<String, Integer> weights) {
-        throw new UnsupportedOperationException("TODO 3");
+        TreeMap<Integer,String> sortedMap = new TreeMap<>();
+        int total=0;
+        for (Map.Entry<String, Integer> entry : weights.entrySet()) {
+            total+=entry.getValue();
+            sortedMap.put(total, entry.getKey());
+        }
+        int r=  RANDOM.nextInt(total)+1;
+        return sortedMap.get(sortedMap.ceilingKey(r));
     }
 
     // ==================================================================
@@ -88,7 +95,15 @@ public class RandomPicker {
     // 警告：在 for-each 里调 list.remove() 会抛 ConcurrentModificationException。
     // ==================================================================
     public static List<String> pickAllNoRepeat(List<String> names) {
-        throw new UnsupportedOperationException("TODO 4");
+        Collections.shuffle(names);
+        Iterator<String> iterator = names.iterator();
+        List<String> result = new ArrayList<>();
+        while (iterator.hasNext()) {
+            String next = iterator.next();
+            result.add(next);
+            iterator.remove();
+        }
+        return result;
     }
 
     // ==================================================================
@@ -105,7 +120,25 @@ public class RandomPicker {
     //   发牌用 subList 或循环取
     // ==================================================================
     public static List<List<String>> shuffleAndDeal() {
-        throw new UnsupportedOperationException("TODO 5");
+        String[] suits = {"♠", "♥", "♣", "♦"};
+        String[] ranks = {"3","4","5","6","7","8","9","10","J","Q","K","A","2"};
+        List<String> deck = new ArrayList<>();
+        deck.add("大王");
+        deck.add("小王");
+        for(String suit : suits) {
+            for(String rank : ranks) {
+                deck.add(suit + rank);
+            }
+        }
+        Collections.shuffle(deck, RANDOM);
+        List<List<String>> result = new ArrayList<>();
+        int i = 0;
+        while (i < deck.size()) {
+            int end = Math.min(i + 17, deck.size());
+            result.add(new ArrayList<>(deck.subList(i, end)));
+            i = end;
+        }
+        return result;
     }
 
     // ==================================================================
