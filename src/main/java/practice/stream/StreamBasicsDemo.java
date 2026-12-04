@@ -7,6 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * 模块 E · 不可变集合 + Stream 入门（2026-12-01 起）
@@ -39,7 +40,29 @@ public class StreamBasicsDemo {
     // 想一下：② 那个「包装」有没有真的拷贝一份数据？如果没有，那你改原 ArrayList 会怎样？
     // ==================================================================
     List<String> immutableAddThrows() {
-        throw new UnsupportedOperationException("TODO 1");
+        List<String> result = new ArrayList<>();
+        try {
+            List<String> list1 = List.of();
+            list1.add("a");
+            result.add("OK");
+        }catch (Exception e) {
+            result.add(e.getClass().getSimpleName());
+        }
+        try {
+            List<String> list2 = Collections.unmodifiableList(new ArrayList<>());
+            list2.add("a");
+            result.add("OK");
+        }catch (Exception e) {
+            result.add(e.getClass().getSimpleName());
+        }
+        try {
+            List<String> list3 = new ArrayList<>();
+            list3.add("a");
+            result.add("OK");
+        }catch (Exception e) {
+            result.add(e.getClass().getSimpleName());
+        }
+        return result;
     }
 
     // ==================================================================
@@ -53,7 +76,9 @@ public class StreamBasicsDemo {
     // 这两者的区别就是「不可变」和「不可修改视图」的区别。
     // ==================================================================
     int copyOfIsRealCopy(List<String> source) {
-        throw new UnsupportedOperationException("TODO 2");
+        List<String> copy = List.copyOf(source);
+        source.add("新来的");
+        return copy.size();
     }
 
     // ==================================================================
@@ -67,7 +92,21 @@ public class StreamBasicsDemo {
     // 提示：取第一个元素用 findFirst()，它返回 Optional —— 用 .orElse("") 兜底
     // ==================================================================
     List<String> threeWaysToGetStream() {
-        throw new UnsupportedOperationException("TODO 3");
+        List<String> result = new ArrayList<>();
+        String first1 = Arrays.stream(new int[]{1, 2, 3})
+                .boxed()                       // IntStream -> Stream<Integer>
+                .findFirst()                   // Optional<Integer>
+                .map(String::valueOf)          // Optional<String>
+                .orElse("");
+        result.add(first1);
+        String first2 = List.of("a", "b").stream().findFirst().orElse("");
+        result.add(first2);
+        String first3 = Stream.of("x", "y")
+                .findFirst()
+                .orElse("");
+        result.add(first3);
+
+        return result;
     }
 
     // ==================================================================
@@ -79,7 +118,11 @@ public class StreamBasicsDemo {
     // 一行写完：Arrays.stream(names).filter(...).map(...).sorted().toList()
     // ==================================================================
     List<String> filterMapNames(String[] names) {
-        throw new UnsupportedOperationException("TODO 4");
+        return Arrays.stream(names)
+                .filter(name -> name.length() > 3)   // 保留长度 > 3 的
+                .map(String::toUpperCase)            // 全部转大写
+                .sorted()                            // 按字母顺序排
+                .toList();
     }
 
     // ==================================================================
@@ -92,7 +135,12 @@ public class StreamBasicsDemo {
     // 那就是 TODO 5 的「手写版」。
     // ==================================================================
     Map<String, List<String>> groupByFirstLetter(List<String> names) {
-        throw new UnsupportedOperationException("TODO 5");
+        return names.stream()
+                .collect(Collectors.groupingBy(
+                        s -> String.valueOf(s.charAt(0)),       // ① 分组依据：首字母
+                        LinkedHashMap::new,                 // ② 用什么 Map 装
+                        Collectors.toList()                 // ③ 每组里面怎么收
+                ));
     }
 
     // ==================================================================
@@ -105,7 +153,16 @@ public class StreamBasicsDemo {
     //      average() 返回 OptionalDouble —— 为什么要用 Optional？（这题写进 notes）
     // ==================================================================
     String aggregate(List<Person> people) {
-        throw new UnsupportedOperationException("TODO 6");
+        double avg = people.stream().mapToInt(Person::age)
+                .average().orElse(0.0);
+
+        int max = people.stream().mapToInt(Person::age)
+                .max().orElse(0);
+
+        long count = people.stream().mapToInt(Person::age)
+                .count();
+
+        return String.format("avg=%.1f,max=%d,count=%d", avg, max, count);
     }
 
     // ==================================================================
