@@ -34,7 +34,10 @@ public class StreamMiddleOpsDemo {
     // 写法：list.stream().filter(...).map(...).collect(Collectors.toList())
     // ==================================================================
     List<String> filterAndMapBasic(List<String> list) {
-        throw new UnsupportedOperationException("TODO 1");
+        return list.stream()
+                .filter(s -> s.length() >= 3)
+                .map(String::toUpperCase)
+                .collect(Collectors.toList());
     }
 
     // ==================================================================
@@ -46,7 +49,9 @@ public class StreamMiddleOpsDemo {
     // 注意：List.of(...).stream().distinct() 能不能直接得到 length 对的结果？
     // ==================================================================
     List<Integer> distinctKeepOrder(List<Integer> list) {
-        throw new UnsupportedOperationException("TODO 2");
+        return list.stream()
+                .distinct()
+                .collect(Collectors.toList());
     }
 
     // ==================================================================
@@ -55,7 +60,9 @@ public class StreamMiddleOpsDemo {
     // 例：[5,6,7,8,9] → [5,6,7]
     // ==================================================================
     List<Integer> limitThree(List<Integer> list) {
-        throw new UnsupportedOperationException("TODO 3");
+        return  list.stream()
+                .limit(3)
+                .collect(Collectors.toList());
     }
 
     // ==================================================================
@@ -65,7 +72,9 @@ public class StreamMiddleOpsDemo {
     // 注意：如果 list 只有 2 个元素，结果是空 List，不是报错。
     // ==================================================================
     List<Integer> skipTwo(List<Integer> list) {
-        throw new UnsupportedOperationException("TODO 4");
+        return  list.stream()
+                .skip(2)
+                .collect(Collectors.toList());
     }
 
     // ==================================================================
@@ -77,7 +86,8 @@ public class StreamMiddleOpsDemo {
     // 想一想：merge 两个 list 除了 Stream.concat 还有什么写法？（addAll）
     // ==================================================================
     List<Integer> concatTwo(List<Integer> a, List<Integer> b) {
-        throw new UnsupportedOperationException("TODO 5");
+        return Stream.concat(a.stream(), b.stream())
+                .collect(Collectors.toList());
     }
 
     // ==================================================================
@@ -92,7 +102,12 @@ public class StreamMiddleOpsDemo {
     // 这题考「链式调用的顺序」—— 顺序换了结果就变。
     // ==================================================================
     List<String> chainedPipeline(List<String> list) {
-        throw new UnsupportedOperationException("TODO 6");
+        return list.stream()
+                .filter(s -> s.length() >= 2)
+                .map(String::toUpperCase)
+                .distinct()
+                .limit(2)
+                .collect(Collectors.toList());
     }
 
     // ==================================================================
