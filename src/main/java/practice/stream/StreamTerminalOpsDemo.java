@@ -1,5 +1,6 @@
 package practice.stream;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -28,7 +29,9 @@ public class StreamTerminalOpsDemo {
     // 提示：filter(...).count()  —— count 返回 long，不是 int。
     // ==================================================================
     static long countLongNames(List<String> list) {
-        throw new UnsupportedOperationException("TODO 1");
+       return list.stream()
+               .filter(s-> s != null && s.length()>=3)
+               .count();
     }
 
     // ==================================================================
@@ -37,7 +40,9 @@ public class StreamTerminalOpsDemo {
     // 注意：List 里元素的**顺序**必须和原 list 一致。
     // ==================================================================
     static List<String> upperCaseList(List<String> list) {
-        throw new UnsupportedOperationException("TODO 2");
+        return  list.stream()
+                .map(String::toUpperCase)
+                .collect(Collectors.toList());
     }
 
     // ==================================================================
@@ -46,7 +51,7 @@ public class StreamTerminalOpsDemo {
     // 想一想：为什么这个结果的顺序「不确定」？（写进 notes/08 第 3 问）
     // ==================================================================
     static Set<String> distinctSet(List<String> list) {
-        throw new UnsupportedOperationException("TODO 3");
+        return list.stream().distinct().collect(Collectors.toSet());
     }
 
     // ==================================================================
@@ -55,7 +60,7 @@ public class StreamTerminalOpsDemo {
     // 空 list 要能得到 "[]"。
     // ==================================================================
     static String joinNames(List<String> list) {
-        throw new UnsupportedOperationException("TODO 4");
+        return list.stream().collect(Collectors.joining(", ","[","]"));
     }
 
     // ==================================================================
@@ -64,7 +69,7 @@ public class StreamTerminalOpsDemo {
     // 例：[ab, cd, e] → {2=[ab, cd], 1=[e]}
     // ==================================================================
     static Map<Integer, List<String>> groupByLength(List<String> list) {
-        throw new UnsupportedOperationException("TODO 5");
+        return list.stream().collect(Collectors.groupingBy(String::length));
     }
 
     // ==================================================================
@@ -76,7 +81,7 @@ public class StreamTerminalOpsDemo {
     // groupingBy 则不会出现空的 key —— 这是它俩最本质的区别。
     // ==================================================================
     static Map<Boolean, List<Integer>> partitionEven(List<Integer> list) {
-        throw new UnsupportedOperationException("TODO 6");
+        return list.stream().collect(Collectors.partitioningBy(x -> (x & 1) == 0));
     }
 
     // ==================================================================
