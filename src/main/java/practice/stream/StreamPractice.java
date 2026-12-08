@@ -27,7 +27,10 @@ public class StreamPractice {
     // 取出所有成年人（age >= 18）的姓名，按原顺序收集成 List。
     // ==================================================================
     static List<String> namesOfAdults(List<Person> people) {
-        throw new UnsupportedOperationException("TODO 1");
+        return people.stream()
+                .filter(s-> s.age() >= 18)
+                .map(s ->  s.name)
+                .collect(Collectors.toList());
     }
 
     // ==================================================================
@@ -35,7 +38,10 @@ public class StreamPractice {
     // 注意：空结果要返回 ""，不是 null。
     // ==================================================================
     static String joinNamesOfAdults(List<Person> people) {
-        throw new UnsupportedOperationException("TODO 2");
+        return people.stream()
+                .filter(s-> s.age() >= 18)
+                .map(s ->  s.name)
+                .collect(Collectors.joining(", "));
     }
 
     // ==================================================================
@@ -45,7 +51,7 @@ public class StreamPractice {
     // 提示：s.charAt(0) 得到 char；如果 key 想要 String，用 s.substring(0, 1)。
     // ==================================================================
     static Map<String, List<String>> groupNamesByFirstLetter(List<String> names) {
-        throw new UnsupportedOperationException("TODO 3");
+        return names.stream().collect(Collectors.groupingBy(s->s.substring(0, 1)));
     }
 
     // ==================================================================
@@ -56,7 +62,11 @@ public class StreamPractice {
     // 如果人数不足 3 人，有几个给几个。
     // ==================================================================
     static List<String> top3Names(List<Person> people) {
-        throw new UnsupportedOperationException("TODO 4");
+        return people.stream()
+                .sorted((a, b) -> b.score() - a.score())
+                .map(Person::name)
+                .limit(3)
+                .collect(Collectors.toList());
     }
 
     // ==================================================================
@@ -65,7 +75,10 @@ public class StreamPractice {
     // average() 返回 OptionalDouble，用 orElse(0.0) 兜住空集合。
     // ==================================================================
     static double averageScore(List<Person> people) {
-        throw new UnsupportedOperationException("TODO 5");
+        return people.stream()
+                .mapToInt(Person::score)   // 把对象转成 int 流
+                .average()                 // 返回 OptionalDouble
+                .orElse(0.0);
     }
 
     // ==================================================================
@@ -75,7 +88,8 @@ public class StreamPractice {
     //   （提示：短路。写进 notes/09 的第 8 问）
     // ==================================================================
     static boolean hasAnyFail(List<Person> people) {
-        throw new UnsupportedOperationException("TODO 6");
+        return people.stream()
+                .anyMatch(s -> s.score < 60);
     }
 
     // ==================================================================
