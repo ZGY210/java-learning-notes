@@ -17,7 +17,11 @@ public class ExceptionBasicsDemo {
     // "123" → 123；"abc" → -1
     // ==================================================================
     static int parseIntSafe(String s) {
-        throw new UnsupportedOperationException("TODO 1");
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     // ==================================================================
@@ -26,7 +30,11 @@ public class ExceptionBasicsDemo {
     // "ab" → "ab"；null → "空引用"
     // ==================================================================
     static String nullPointerSafe(String s) {
-        throw new UnsupportedOperationException("TODO 2");
+        try {
+            return s.length() > 0 ? s : "空字符串";
+        } catch (NullPointerException e) {
+            return "空引用";
+        }
     }
 
     // ==================================================================
@@ -36,8 +44,17 @@ public class ExceptionBasicsDemo {
     // 注意：return 写在 try 里，finally 也会先跑。这题就是让你亲眼看到这一点。
     // ==================================================================
     static String finallyRuns() {
-        throw new UnsupportedOperationException("TODO 3");
+        StringBuilder sb = new StringBuilder();
+        try {
+            throw new Exception("try");
+        } catch (Exception e) {
+            sb.append("catch,");
+        } finally {
+            sb.append("finally");
+        }
+        return sb.toString();      // 此时 sb = "catch,finally"
     }
+
 
     // ==================================================================
     // TODO 4 · 一个 try 多种异常
@@ -48,7 +65,14 @@ public class ExceptionBasicsDemo {
     // 用多个 catch 或 | 多捕获都行。
     // ==================================================================
     static String whichException(String a, String b) {
-        throw new UnsupportedOperationException("TODO 4");
+        try {
+            int x = Integer.parseInt(a);
+            int y = Integer.parseInt(b);
+            int result = x / y;
+            return "无异常";
+        } catch (NumberFormatException | ArithmeticException e) {
+            return e.getClass().getSimpleName();
+        }
     }
 
     // ==================================================================
@@ -57,7 +81,11 @@ public class ExceptionBasicsDemo {
     // 期望返回 "非法状态"
     // ==================================================================
     static String throwAndCatch() {
-        throw new UnsupportedOperationException("TODO 5");
+        try {
+            throw new IllegalStateException("非法状态");
+        } catch (IllegalStateException e) {
+            return e.getMessage();
+        }
     }
 
     // ==================================================================
@@ -68,7 +96,16 @@ public class ExceptionBasicsDemo {
     // 期望返回 "ArithmeticException"
     // ==================================================================
     static String wrapAndRethrow() {
-        throw new UnsupportedOperationException("TODO 6");
+        try {
+            try {
+                int result = 1 / 0;
+                return "无异常";
+            } catch (ArithmeticException e) {
+                throw new RuntimeException("包装", e);   // 内层：包装后重抛
+            }
+        } catch (RuntimeException e) {                   // 外层：接住包装后的异常
+            return e.getCause().getClass().getSimpleName();
+        }
     }
 
     // ==================================================================
