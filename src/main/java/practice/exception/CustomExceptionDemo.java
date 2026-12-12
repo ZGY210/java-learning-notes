@@ -39,12 +39,18 @@ public class CustomExceptionDemo {
     // ==================== TODO 1 ====================
     /**
      * 注册校验。规则：
-     * name 为 null 或去掉首尾空格后为空 → 抛 BizException(4001, "用户名不能为空")
+     * name 为 null 或去掉首尾空格后为空 → 抛 BizException(4001, 年龄不能为负数)
      * age < 0 → 抛 BizException(4002, "年龄不能为负数")
      * 都通过 → 返回 "注册成功"
      */
     public static String register(String name, int age) {
-        throw new UnsupportedOperationException("TODO 1");
+        if (name == null || name.trim().isEmpty()) {
+            throw new BizException(4001, "姓名不能为空");
+        }
+        if (age < 0) {
+            throw new BizException(4002, "年龄不能为负数");
+        }
+        return "注册成功";
     }
 
     // ==================== TODO 2 ====================
@@ -55,7 +61,11 @@ public class CustomExceptionDemo {
      * 注意：转译时不要把原始异常丢掉（用带 cause 的构造器）
      */
     public static int parseUserId(String text) {
-        throw new UnsupportedOperationException("TODO 2");
+        try {
+            return Integer.parseInt(text);
+        }catch (NumberFormatException e) {
+            throw new BizException(5001, "用户id格式不正确：" + text,e);
+        }
     }
 
     // ==================== TODO 3 ====================
@@ -66,7 +76,10 @@ public class CustomExceptionDemo {
      * 方法签名已带 throws CheckedBizException，不用改。
      */
     public static String checked(boolean flag) throws CheckedBizException {
-        throw new UnsupportedOperationException("TODO 3");
+        if (flag) {
+            throw new CheckedBizException("受检异常必须处理");
+        }
+        return "ok";
     }
 
     // ==================== TODO 4 ====================
@@ -80,7 +93,15 @@ public class CustomExceptionDemo {
      * 期望：chained("abc") → "NumberFormatException"
      */
     public static String chained(String text) {
-        throw new UnsupportedOperationException("TODO 4");
+        try {
+            try { Integer.parseInt(text); }
+            catch (NumberFormatException e) {
+                throw new BizException(5002, "解析失败", e);
+            }
+        } catch (BizException e) {
+            return e.getCause().getClass().getSimpleName();
+        }
+        return "ok";
     }
 
     // ==================== TODO 5 ====================
@@ -93,9 +114,16 @@ public class CustomExceptionDemo {
      *       catchOrder(123)   → "ClassCastException"
      */
     public static String catchOrder(Object o) {
-        throw new UnsupportedOperationException("TODO 5");
+        try {
+            String s = (String) o;
+            Integer.parseInt(s);
+            return "ok";
+        }catch (IllegalArgumentException e){
+            return e.getClass().getSimpleName();
+        } catch (RuntimeException e){
+            return e.getClass().getSimpleName();
+        }
     }
-
     // ==================== TODO 6 ====================
     /** finally 的轨迹，供 finallyWithReturn 使用。 */
     private static final StringBuilder TRACE = new StringBuilder();
@@ -106,7 +134,18 @@ public class CustomExceptionDemo {
      * mode == 3 → try 里抛 RuntimeException → 返回 "try,catch,finally"
      */
     public static String finallyRuns(int mode) {
-        throw new UnsupportedOperationException("TODO 6a");
+        StringBuilder sb = new StringBuilder();
+        try {
+            sb.append("try,");
+            if (mode == 3) {
+                throw new RuntimeException("模拟异常");
+            }
+        } catch (RuntimeException e) {
+            sb.append("catch,");
+        } finally {
+            sb.append("finally");
+        }
+        return sb.toString();
     }
 
     /**
@@ -115,7 +154,12 @@ public class CustomExceptionDemo {
      * 期望：返回值是 "A"，且 TRACE.toString() 是 "try,finally"
      */
     public static String finallyWithReturn() {
-        throw new UnsupportedOperationException("TODO 6b");
+        try {
+            TRACE.append("try,");
+            return "A";
+        }finally {
+            TRACE.append("finally");
+        }
     }
 
     // ==================== 自查（不要改） ====================
