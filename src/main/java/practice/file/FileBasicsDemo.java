@@ -3,6 +3,7 @@ package practice.file;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -21,7 +22,11 @@ public class FileBasicsDemo {
      * 用到的 API：getName() / isFile() / isDirectory() / length() / getAbsolutePath()
      */
     public static String describe(File f) {
-        throw new UnsupportedOperationException("TODO 1");
+        return f.getName() + "|"
+                + f.isFile() + "|"
+                + f.isDirectory() + "|"
+                + f.length() + "|"
+                + f.getAbsolutePath();
     }
 
     // ==================== TODO 2 ====================
@@ -32,7 +37,18 @@ public class FileBasicsDemo {
      * 过滤：名字以 ".java" 结尾。
      */
     public static List<String> javaFilesIn(File dir) {
-        throw new UnsupportedOperationException("TODO 2");
+        List<String> list = new ArrayList<>();
+        File[] files = dir.listFiles();
+        if (files == null) {          // 目录不存在或无权限，先判空，返回空 List
+            return list;
+        }
+        for (File file : files) {
+            if (file.getName().endsWith(".java")) {
+                list.add(file.getName());   // 只加名字，不加路径
+            }
+        }
+        Collections.sort(list);       // 按名字升序
+        return list;
     }
 
     // ==================== TODO 3 ====================
@@ -42,7 +58,7 @@ public class FileBasicsDemo {
      * 提示：mkdirs() 与 mkdir() 的区别是今天要能脱口而出的一问。
      */
     public static boolean makeDirs(File dir) {
-        throw new UnsupportedOperationException("TODO 3");
+        return dir.mkdirs();
     }
 
     // ==================== TODO 4 ====================
@@ -53,7 +69,11 @@ public class FileBasicsDemo {
      * 注意：方法签名已带 throws IOException，不用改。
      */
     public static String touchAndDelete(File f) throws IOException {
-        throw new UnsupportedOperationException("TODO 4");
+        boolean created = f.createNewFile();
+        String res1 = created ? "创建成功" : "文件已存在";
+        boolean deleted = f.delete();
+        String res2 = deleted ? "删除成功" : "文件不存在";
+        return res1 + "→" + res2;
     }
 
     // ==================== TODO 5 ====================
@@ -63,7 +83,7 @@ public class FileBasicsDemo {
      * 提示：delete() 对非空目录直接失败，这是 File 类最容易被面试问的一句。
      */
     public static boolean deleteQuietly(File f) {
-        throw new UnsupportedOperationException("TODO 5");
+        return f.delete();
     }
 
     // ==================== TODO 6 ====================
@@ -74,7 +94,11 @@ public class FileBasicsDemo {
      * 提示：getParent() 返回 String，getParentFile() 返回 File，两者都要会用。
      */
     public static String parentName(File f) {
-        throw new UnsupportedOperationException("TODO 6");
+        File parent = f.getParentFile();
+        if (parent == null) {
+            return "无";
+        }
+        return parent.getName();
     }
 
     // ==================== 自查（不要改） ====================
