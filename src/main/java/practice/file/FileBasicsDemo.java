@@ -129,6 +129,8 @@ public class FileBasicsDemo {
     public static void main(String[] args) throws IOException {
         String base = System.getProperty("java.io.tmpdir") + "/file-demo-" + System.nanoTime();
         File root = new File(base);
+        root.mkdirs();
+        new File(base, "a.txt").createNewFile();
 
         // 1~2：describe
         check("1 describe 名字前缀", () -> {
